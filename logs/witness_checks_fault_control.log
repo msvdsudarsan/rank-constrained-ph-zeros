@@ -1,0 +1,7 @@
+FAIL l=2 n=1 m=1 r=0 rho=0 field=R
+FAIL l=2 n=1 m=1 r=0 rho=0 field=C
+FAIL l=2 n=1 m=2 r=0 rho=0 field=R
+FAIL l=2 n=1 m=2 r=0 rho=0 field=C
+FAIL l=2 n=1 m=3 r=0 rho=0 field=R
+1524 cases checked (l, n <= 6, m <= 3, every r, H and dH, real and complex), 420 failures.
+RESULT: FAIL

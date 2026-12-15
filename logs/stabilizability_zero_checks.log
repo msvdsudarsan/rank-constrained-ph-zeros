@@ -1,0 +1,10 @@
+Part 1: 90 exact dH witnesses with l=n+m verified (det = (x+1)^r and (x-1)(x+1)^(r-1)).
+Part 2: 300 exact Rosenbrock determinants; degree bound held in all, generic degree reached in 286; dH zeros in open left half-plane, H zeros on the imaginary axis.
+Generic degree attained by an exact witness in all 100 dimension/class cases.
+Part 3: 399 exact Theorem 3.3(c) witnesses (n <= 7, every m < n, every r, dH, real H, complex H): exact degree d* attained.
+Part 4: real H with r = 0 and n - m odd: p = 0 identically in all 27 random cases.
+Part 5: 514 exact chain witnesses for behavioural controllability (l != n+m, l <= 6, n <= 5, m <= 3, every r, H and dH): gcd of maximal minors is 1 and a minor of exact degree r exists.
+Part 6: 45 exact conservative witnesses at l = n+m (n <= 5, m <= 3, 1 <= r <= n): det P = c*charpoly(C_r - e1 e1^T), degree r, all zeros in the open left half-plane; J -> -J puts all zeros in the open right half-plane.
+Part 7: 120 exact Lemma 2.4 perturbations (l, n <= 4, every r' < min(l,n), real and complex, singular Q11 and Q22 = 0 included): E'*Q' Hermitian PSD, rank r'+1, perturbation of size O(eta) with eta = 1/100.
+Part 8: 4 failure controls: each planted fault was rejected by its check.
+All checks passed.
