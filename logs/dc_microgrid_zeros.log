@@ -1,0 +1,10 @@
+RL: n=12 m=4 rk E=12 n-m=8 d*=8 deg p=8
+   zeros (1/s): -34079.6, -17480.1 - 11503.9*I, -17480.1 + 11503.9*I, -16288.1 - 26024.5*I, -16288.1 + 26024.5*I, -13394.9 - 17811.1*I, -13394.9 + 17811.1*I, 0
+   simple zero at 0; remaining zeros pass the exact Routh test (open left half-plane)
+R: n=12 m=4 rk E=8 n-m=8 d*=8 deg p=4
+   zeros (1/s): -31180.8, -18669.3, -12421.2, 0
+   simple zero at 0; remaining zeros pass the exact Routh test (open left half-plane)
+control: with a 0.01 S shunt conductance at node 1, p(0) != 0
+symbolic: p(0) = 0 for every choice of positive element values
+RESULT: PASS
+exit 0
