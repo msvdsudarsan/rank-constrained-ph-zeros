@@ -1,5 +1,5 @@
 """Graphical abstract for the paper, built from its own results: the generic degree of
-Theorem 3.3 (n = 8, m = 3) and the zeros of the DC microgrid of Example 5.4,
+Theorem 3.3 (n = 8, m = 3) and the zeros of the DC microgrid of Example 5.4 (Corollary 4.3),
 read from logs/dc_microgrid_zeros.log.
 Run:  python scripts/make_graphical_abstract.py [output_folder]"""
 import os, sys
@@ -20,7 +20,7 @@ D1, D2 = zeros_from_log(os.path.join(here, '..', 'logs', 'dc_microgrid_zeros.log
 
 plt.rcParams.update({'font.family': 'serif', 'mathtext.fontset': 'cm', 'font.size': 12})
 fig = plt.figure(figsize=(13.28, 5.31))
-fig.text(0.5, 0.94, 'Rank-constrained port-Hamiltonian descriptor systems: how many collocated zeros, and where?',
+fig.text(0.5, 0.94, 'Port-Hamiltonian descriptor systems: how many invariant zeros, and where?',
          ha='center', fontsize=17, weight='bold', color='#1a3a5c')
 fig.text(0.5, 0.875, r'$\frac{d}{dt}Ex=(J-R)Qx+Bu,\quad y=B^{*}Qx,\quad \mathrm{rk}\,E\leq r$',
          ha='center', fontsize=15)
@@ -37,15 +37,15 @@ s = 1e-4
 ax2.axvline(0, color='0.6', lw=0.6); ax2.axhline(0, color='0.6', lw=0.6)
 ax2.plot([z.real*s for z in D1 if z != 0], [z.imag*s for z in D1 if z != 0], 'o', color='#1f77b4', mfc='none', mew=1.6, ms=8, label=r'RL lines: $\deg p=8$')
 ax2.plot([z.real*s for z in D2 if z != 0], [z.imag*s for z in D2 if z != 0], 's', color='#2ca02c', ms=7, label=r'R lines: $\deg p=4$')
-ax2.plot([0], [0], '*', color='#d62728', ms=15, label=r'$p(0)=0$ for all values')
-ax2.set_xlim(-5.6, 0.6); ax2.set_ylim(-3, 3)
+ax2.plot([0], [0], '*', color='#d62728', ms=15, label=r'$p(0)=0$ for all values (Cor. 4.3)')
+ax2.set_xlim(-9.2, 0.6); ax2.set_ylim(-3, 3)
 ax2.set_xlabel(r'Re $\lambda$ ($10^4\,\mathrm{s}^{-1}$)'); ax2.set_ylabel(r'Im $\lambda$ ($10^4\,\mathrm{s}^{-1}$)')
 ax2.legend(fontsize=10, loc='upper left', framealpha=0.9); ax2.grid(alpha=0.25)
-ax2.set_title('Four-node DC microgrid (published values)', fontsize=12)
-msgs = [('Degree bound', r'$\deg p\leq\min\{r,\,n-m\}$, attained generically'),
-        ('Parity rule', 'real lossless: one zero fewer when parities\ndiffer, and $p\\equiv0$ if $r=0$, $n-m$ odd'),
-        ('Minimum phase', 'generic for $R\\geq0$ at every $r$; for lossless\nsystems only when $d_\\star=0$'),
-        ('Controllability', 'thresholds equal those of\nunstructured descriptor systems')]
+ax2.set_title('DC microgrid, published element values', fontsize=12)
+msgs = [('Degree and parity', '$\\deg p\\leq\\min\\{r,\\,n-m\\}$, attained generically with\nsimple zeros; real lossless systems: parity rule'),
+        ('Index and lower bound', 'index $\\leq2$ and $\\deg p\\geq2\\,\\mathrm{rk}\\,E-n-m$\nfor every system with $p\\neq0$'),
+        ('Circuits', 'two graphs decide when the zero count\nis maximal and when $\\lambda=0$ is a zero'),
+        ('Controllability', 'thresholds do not depend on\nthe class or the field')]
 y = 0.72
 for head, body in msgs:
     fig.text(0.70, y, head, fontsize=12.5, weight='bold', color='#1a3a5c')

@@ -1,12 +1,12 @@
-# Collocated invariant zeros of rank-constrained port-Hamiltonian descriptor systems
+# Counting and locating the invariant zeros of port-Hamiltonian descriptor systems
 
 This repository holds the code and the full output for the paper
 
-> **Generic collocated invariant zeros, controllability and stabilizability of rank-constrained port-Hamiltonian descriptor systems**
+> **Counting and locating the invariant zeros of port-Hamiltonian descriptor systems: rank constraints, graph criteria for circuits, and controllability**
 > Sri Venkata Durga Sudarsan Madhyannapu, Department of Mathematics, Dr. RVR NRI Institute of Technology (Deemed to be University), India.
 > Prepared for submission to the *Journal of the Franklin Institute*.
 
-The manuscript and its supplementary material are not included here; they will be linked once the paper is published. The supplementary material contains the proofs of the auxiliary lemmas and the full list of computational checks.
+The manuscript and its supplementary material are not included here; they will be linked once the paper is published. The supplementary material contains the proofs of the auxiliary lemmas, the explicit data for the controllability classification and the full list of computational checks.
 Everything below can be rerun on an ordinary computer with Python, and every script
 checks its own results and stops with an error if any check fails.
 
@@ -36,14 +36,27 @@ complex field: conservative (`R = 0`), semi-dissipative (`R >= 0`) and strictly 
 - **Minimum phase (Corollary 3.5).** Strict minimum phase holds for almost every dissipative
   system at every rank bound. For conservative systems it holds generically only when `r = 0`
   (complex case) or `r <= 1` with `n - m` even (real case).
-- **Controllability and stabilizability (Theorems 4.4 and 4.5).** The rank thresholds at
+- **Structure at infinity and a lower bound (Theorem 3.8).** For *every* such system with a
+  non-zero zero polynomial `p`, the Rosenbrock pencil has index at most two and exactly
+  `rank E - deg p` Jordan blocks of size two at infinity. Hence
+  `max{0, 2 rank E - n - m} <= deg p <= min{rank E, n - m}`. Unstructured descriptor systems
+  have no such lower bound (a triple integrator is a counterexample, Remark 3.9).
+- **Generic simple zeros (Theorem 3.10).** For almost every system all zeros are simple, and
+  the full Weierstrass form of the Rosenbrock pencil is determined.
+- **Graph criteria for circuits (Theorem 4.2, Corollary 4.3).** For network models with grounded
+  capacitors, RL branches and conductances, two graphs built from the circuit decide, for all
+  element values, whether `deg p` reaches the number `s_I` of internal storage elements and
+  whether `lambda = 0` is a zero. DC networks whose converters act through series branches and
+  that have no internal path to ground have a zero at the origin for all element values.
+- **Controllability and stabilizability (Theorems 6.1 and 6.2).** The rank thresholds at
   which the various controllability and stabilizability notions become generic are the same
-  as for unstructured descriptor systems. In the critical case `l = n + m`, neither
+  in all three classes and over both fields; for the full rank bound they agree with those of
+  unstructured descriptor systems. In the critical case `l = n + m`, neither
   behavioural stabilizability nor its failure is generic.
 - **Applications (Section 5).** Lumped RLC circuits (Examples 5.1 to 5.3, circuits A1, A2, B, C) and a four-node
   DC microgrid with the published element values of Cucuzzella et al. (2019) (Example 5.4, circuit D).
-  The microgrid has a zero at the origin for **all** positive element values, because the line
-  incidence matrix annihilates the all-ones vector. A whole family of physical networks
+  The microgrid has a zero at the origin for **all** positive element values, as Corollary 4.3
+  predicts: the line incidence matrix annihilates the all-ones vector. A whole family of physical networks
   therefore lies in the exceptional set of the minimum-phase result. A small shunt
   conductance removes this zero.
 
@@ -54,10 +67,11 @@ Each script ends with a non-zero exit status if a check fails, and refuses to ru
 
 | Script | Paper item | What it checks | Run time |
 |---|---|---|---|
-| `scripts/stabilizability_zero_checks.py` | Theorem 3.3, Corollary 3.5, Lemmas 2.4, 4.2, 4.3 | Data of Theorem 3.3(c) (399 cases); degree bound and zero location on 300 random systems; `p = 0` for real conservative systems with `r = 0` and `n - m` odd; explicit witnesses in the critical case; planted faults | about 3 min |
-| `scripts/witness_checks.py` | Lemma 4.1; proof of Theorems 4.4 and 4.5 | Rank data for free initializability, impulse controllability and strong controllability, and the data for G1 (1524 cases) | about 10 s |
+| `scripts/stabilizability_zero_checks.py` | Theorem 3.3, Corollary 3.5, Lemma 2.4, Lemmas S2.2 and S2.3 of the supplement | Data of Theorem 3.3(c) (399 cases); degree bound and zero location on 300 random systems; `p = 0` for real conservative systems with `r = 0` and `n - m` odd; explicit witnesses in the critical case; planted faults | about 3 min |
+| `scripts/witness_checks.py` | Lemma S2.1 of the supplement; proof of Theorems 6.1 and 6.2 | Rank data for free initializability, impulse controllability and strong controllability, and the data for G1 (1524 cases) | about 10 s |
+| `scripts/zero_structure_checks.py` | Theorems 3.8, 3.10, 4.2 and Remark 3.9 | 160 random port-Hamiltonian systems of all classes (structure at infinity and two-sided bound), the lower-bound data in all 43 admissible cases with n <= 7, a non-port-Hamiltonian control that must break the conclusions, the data of Theorem 3.10 in 520 cases (degree, simple zeros, structure at infinity), and the graph criteria of Theorem 4.2 against the exact zero polynomial on 600 random networks | about 10 min |
 | `scripts/rlc_worked_examples.py` | Examples 5.1 to 5.3 (circuits A1, A2, B, C) and their rows in Table 1 | Port-Hamiltonian structure, zero polynomial, its degree against the bound of Theorem 3.3, zeros, and comparison with the driving-point impedance | a few seconds |
-| `scripts/berger_reis_mna_crosscheck.py` | Section 5, cross-check | The same circuits rebuilt in the modified nodal analysis form of Berger and Reis (J. Franklin Inst. 2014); the zero polynomials agree up to a constant factor | a few seconds |
+| `scripts/berger_reis_mna_crosscheck.py` | Section 5 and Supplement S3, cross-check | The same circuits rebuilt in the modified nodal analysis form of Berger and Reis (J. Franklin Inst. 2014); the zero polynomials agree up to a constant factor | a few seconds |
 | `scripts/dc_microgrid_zeros.py` | Example 5.4 (rows D1, D2 of Table 1) | Four-node DC microgrid with and without line inductances: zero polynomial against the zero dynamics, exact Routh test, `p(0) = 0` for all positive values, and removal of that zero by a shunt conductance | about 20 s |
 | `scripts/make_figure.py` | Figure 1 | (a) generic degree of Theorem 3.3 against the rank bound for n = 8, m = 3; (b) the microgrid zeros, read from `logs/dc_microgrid_zeros.log`; writes `figures/figure1.pdf` and `figures/figure1.png` | a few seconds |
 | `scripts/make_graphical_abstract.py` | Graphical abstract | Built from the same results as Figure 1; writes `figures/graphical_abstract.*` | a few seconds |
@@ -67,6 +81,7 @@ Main numbers reported in the paper and found in `logs/`:
 - Microgrid D1 (resistive-inductive lines): `rank E = 12`, degree of `p` equal to 8, zeros (in units of 10^4 per second) at 0, -3.41, -1.75 ± 1.15i, -1.34 ± 1.78i, -1.63 ± 2.60i.
 - Microgrid D2 (resistive lines): `rank E = 8`, degree of `p` equal to 4 (below the bound 8, as the paper explains), zeros (in units of 10^4 per second) at 0, -1.24, -1.87, -3.12.
 - 1524 rank-data cases checked with 0 failures; 45 exact conservative witnesses in the critical case.
+- Network criteria: 600 random networks, 224 with a zero at the origin and 130 with `deg p < s_I`, all decided correctly by the graphs; the planted wrong criterion (ignoring loops of lossless branches) fails on 57 of them.
 
 ## How to run
 
@@ -76,6 +91,7 @@ Python 3.10 or later.
 pip install -r requirements.txt
 python scripts/stabilizability_zero_checks.py
 python scripts/witness_checks.py
+python scripts/zero_structure_checks.py
 python scripts/rlc_worked_examples.py
 python scripts/berger_reis_mna_crosscheck.py
 python scripts/dc_microgrid_zeros.py
@@ -87,6 +103,7 @@ Each check can be shown to fail on purpose. These runs plant a deliberate error 
 
 ```
 python scripts/witness_checks.py --fault
+python scripts/zero_structure_checks.py --fault
 python scripts/rlc_worked_examples.py --fault
 python scripts/berger_reis_mna_crosscheck.py --fault
 python scripts/dc_microgrid_zeros.py --fault
@@ -117,8 +134,8 @@ LICENSE
 
 Please cite the paper (full reference to be added after publication):
 
-S. V. D. S. Madhyannapu, Generic collocated invariant zeros, controllability and
-stabilizability of rank-constrained port-Hamiltonian descriptor systems, prepared for
+S. V. D. S. Madhyannapu, Counting and locating the invariant zeros of port-Hamiltonian
+descriptor systems: rank constraints, graph criteria for circuits, and controllability, prepared for
 submission to the Journal of the Franklin Institute, 2026.
 
 ## Contact

@@ -1,0 +1,11 @@
+Part A: 160 random port-Hamiltonian systems (all classes, real and complex, Q invertible, p != 0):
+        index <= 2, exactly rk E - deg p blocks of size two at infinity, and the two-sided bound hold in every case;
+        the lower bound 2 rk E - n - m > 0 was attained in 62 of them.
+        explicit conservative data attain the lower bound in all 43 admissible cases with n <= 7.
+        control: an unstructured descriptor system with C != B^T Q has a chain of length >= 3 at infinity (counts [2, 1, 1]), so the check can fail.
+Part B: 520 explicit data sets (n <= 7, every m < n, every r, dH/sdH, complex H, real H): deg p = d_star,
+        all zeros simple, and r - d_star blocks of size two at infinity in every case.
+Part C: 600 random networks (1-4 nodes, conductances, RL/L/R branches, random node and branch ports):
+        p(0) = 0 exactly when the graph criterion fails (224 cases with a zero at the origin);
+        deg p = s_I exactly when the high-frequency criterion holds (130 cases with deg p < s_I).
+RESULT: PASS

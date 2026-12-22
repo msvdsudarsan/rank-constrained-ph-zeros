@@ -1,0 +1,6 @@
+Part A: random systems skipped in the fault run.
+        explicit conservative data attain the lower bound in all 43 admissible cases with n <= 7.
+        control: an unstructured descriptor system with C != B^T Q has a chain of length >= 3 at infinity (counts [2, 1, 1]), so the check can fail.
+Part B: skipped in the fault run.
+FAULT RUN: the criterion that ignores loops of lossless branches disagrees with p(0) in 57 of 600 networks.
+RESULT: FAIL (as intended)
