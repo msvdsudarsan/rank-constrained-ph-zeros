@@ -37,7 +37,7 @@ s = 1e-4
 ax2.axvline(0, color='0.6', lw=0.6); ax2.axhline(0, color='0.6', lw=0.6)
 ax2.plot([z.real*s for z in D1 if z != 0], [z.imag*s for z in D1 if z != 0], 'o', color='#1f77b4', mfc='none', mew=1.6, ms=8, label=r'RL lines: $\deg p=8$')
 ax2.plot([z.real*s for z in D2 if z != 0], [z.imag*s for z in D2 if z != 0], 's', color='#2ca02c', ms=7, label=r'R lines: $\deg p=4$')
-ax2.plot([0], [0], '*', color='#d62728', ms=15, label=r'$p(0)=0$ for all values (Cor. 4.3)')
+ax2.plot([0], [0], '*', color='#d62728', ms=15, label=r'$p(0)=0$ for all positive values (Cor. 4.3)')
 ax2.set_xlim(-9.2, 0.6); ax2.set_ylim(-3, 3)
 ax2.set_xlabel(r'Re $\lambda$ ($10^4\,\mathrm{s}^{-1}$)'); ax2.set_ylabel(r'Im $\lambda$ ($10^4\,\mathrm{s}^{-1}$)')
 ax2.legend(fontsize=10, loc='upper left', framealpha=0.9); ax2.grid(alpha=0.25)
