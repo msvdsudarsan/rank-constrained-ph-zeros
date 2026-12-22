@@ -6,7 +6,7 @@ This repository holds the code and the full output for the paper
 > Sri Venkata Durga Sudarsan Madhyannapu, Department of Mathematics, Dr. RVR NRI Institute of Technology (Deemed to be University), India.
 > Prepared for submission to the *Journal of the Franklin Institute*.
 
-The manuscript itself is not included here; it will be linked once the paper is published.
+The manuscript and its supplementary material are not included here; they will be linked once the paper is published. The supplementary material contains the proofs of the auxiliary lemmas and the full list of computational checks.
 Everything below can be rerun on an ordinary computer with Python, and every script
 checks its own results and stops with an error if any check fails.
 
@@ -56,9 +56,11 @@ Each script ends with a non-zero exit status if a check fails, and refuses to ru
 |---|---|---|---|
 | `scripts/stabilizability_zero_checks.py` | Theorem 3.3, Corollary 3.5, Lemmas 2.4, 4.2, 4.3 | Data of Theorem 3.3(c) (399 cases); degree bound and zero location on 300 random systems; `p = 0` for real conservative systems with `r = 0` and `n - m` odd; explicit witnesses in the critical case; planted faults | about 3 min |
 | `scripts/witness_checks.py` | Lemma 4.1; proof of Theorems 4.4 and 4.5 | Rank data for free initializability, impulse controllability and strong controllability, and the data for G1 (1524 cases) | about 10 s |
-| `scripts/rlc_worked_examples.py` | Examples 5.1 to 5.3 (circuits A1, A2, B, C) and their rows in the table of Section 5 | Port-Hamiltonian structure, zero polynomial, its degree against the bound of Theorem 3.3, zeros, and comparison with the driving-point impedance | a few seconds |
+| `scripts/rlc_worked_examples.py` | Examples 5.1 to 5.3 (circuits A1, A2, B, C) and their rows in Table 1 | Port-Hamiltonian structure, zero polynomial, its degree against the bound of Theorem 3.3, zeros, and comparison with the driving-point impedance | a few seconds |
 | `scripts/berger_reis_mna_crosscheck.py` | Section 5, cross-check | The same circuits rebuilt in the modified nodal analysis form of Berger and Reis (J. Franklin Inst. 2014); the zero polynomials agree up to a constant factor | a few seconds |
-| `scripts/dc_microgrid_zeros.py` | Example 5.4 (rows D1, D2 of the table in Section 5) | Four-node DC microgrid with and without line inductances: zero polynomial against the zero dynamics, exact Routh test, `p(0) = 0` for all positive values, and removal of that zero by a shunt conductance | about 20 s |
+| `scripts/dc_microgrid_zeros.py` | Example 5.4 (rows D1, D2 of Table 1) | Four-node DC microgrid with and without line inductances: zero polynomial against the zero dynamics, exact Routh test, `p(0) = 0` for all positive values, and removal of that zero by a shunt conductance | about 20 s |
+| `scripts/make_figure.py` | Figure 1 | (a) generic degree of Theorem 3.3 against the rank bound for n = 8, m = 3; (b) the microgrid zeros, read from `logs/dc_microgrid_zeros.log`; writes `figures/figure1.pdf` and `figures/figure1.png` | a few seconds |
+| `scripts/make_graphical_abstract.py` | Graphical abstract | Built from the same results as Figure 1; writes `figures/graphical_abstract.*` | a few seconds |
 
 Main numbers reported in the paper and found in `logs/`:
 
@@ -77,6 +79,8 @@ python scripts/witness_checks.py
 python scripts/rlc_worked_examples.py
 python scripts/berger_reis_mna_crosscheck.py
 python scripts/dc_microgrid_zeros.py
+python scripts/make_figure.py
+python scripts/make_graphical_abstract.py
 ```
 
 Each check can be shown to fail on purpose. These runs plant a deliberate error and must end with a failure:
@@ -102,8 +106,9 @@ doi:10.1109/TCST.2018.2834878 (Tables II and III); they are not measurements.
 ## Repository layout
 
 ```
-scripts/   the five Python scripts listed above
+scripts/   the Python scripts listed above
 logs/      output of every run, including the planted-fault runs
+figures/   Figure 1 (PDF and 600 dpi PNG) and the graphical abstract
 requirements.txt
 LICENSE
 ```
