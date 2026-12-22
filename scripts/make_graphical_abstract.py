@@ -51,7 +51,7 @@ for head, body in msgs:
     fig.text(0.70, y, head, fontsize=12.5, weight='bold', color='#1a3a5c')
     fig.text(0.70, y - 0.045, body, fontsize=11.5, va='top')
     y -= 0.175
-for ext, kw in (('pdf', {}), ('png', {'dpi': 300}), ('tif', {'dpi': 300})):
+for ext, kw in (('pdf', {}), ('png', {'dpi': 300}), ('tif', {'dpi': 300, 'pil_kwargs': {'compression': 'tiff_lzw'}})):
     fig.savefig(os.path.join(out, 'graphical_abstract.' + ext), **kw)
 print('Graphical abstract written to', os.path.abspath(out))
 print('RESULT: PASS')
