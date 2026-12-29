@@ -8,3 +8,4 @@ Part 6: 45 exact conservative witnesses at l = n+m (n <= 5, m <= 3, 1 <= r <= n)
 Part 7: 120 exact Lemma 2.4 perturbations (l, n <= 4, every r' < min(l,n), real and complex, singular Q11 and Q22 = 0 included): E'*Q' Hermitian PSD, rank r'+1, perturbation of size O(eta) with eta = 1/100.
 Part 8: 4 failure controls: each planted fault was rejected by its check.
 All checks passed.
+exit 0

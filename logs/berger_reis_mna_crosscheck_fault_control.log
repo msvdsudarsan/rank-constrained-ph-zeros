@@ -3,3 +3,4 @@ A2: MNA zero polynomial / p = -1/R_L  ->  MATCH; zeros at unit values: [-1.0000,
 B: MNA zero polynomial / p = (-C2*L1*lambda**2 - L1*L2*lambda**2 - 1)/(lambda*(C2*L1*L2*lambda**2 + L1 + L2))  ->  MISMATCH; zeros at unit values: [-0.70711*I, 0.70711*I]
 C: MNA zero polynomial / p = -1  ->  MATCH; zeros at unit values: [-1.0*I, 1.0*I]
 RESULT: FAIL
+exit 1

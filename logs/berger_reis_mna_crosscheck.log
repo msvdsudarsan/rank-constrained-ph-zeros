@@ -3,3 +3,4 @@ A2: MNA zero polynomial / p = -1/R_L  ->  MATCH; zeros at unit values: [-1.0000,
 B: MNA zero polynomial / p = -1  ->  MATCH; zeros at unit values: [0, -1.4142*I, 1.4142*I]
 C: MNA zero polynomial / p = -1  ->  MATCH; zeros at unit values: [-1.0*I, 1.0*I]
 RESULT: PASS
+exit 0

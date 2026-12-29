@@ -4,3 +4,4 @@ Part A: random systems skipped in the fault run.
 Part B: skipped in the fault run.
 FAULT RUN: the criterion that ignores loops of lossless branches disagrees with p(0) in 57 of 600 networks.
 RESULT: FAIL (as intended)
+exit 1

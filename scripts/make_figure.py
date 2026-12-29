@@ -65,7 +65,7 @@ s = 1e-4
 b.axvline(0, color='0.6', lw=0.6); b.axhline(0, color='0.6', lw=0.6)
 b.plot([z.real * s for z in D1 if z != 0], [z.imag * s for z in D1 if z != 0], 'o', color='#1f77b4', ms=6, mfc='none', mew=1.4, label=r'D1: RL lines, $\deg p=8$')
 b.plot([z.real * s for z in D2 if z != 0], [z.imag * s for z in D2 if z != 0], 's', color='#2ca02c', ms=5, label=r'D2: R lines, $\deg p=4$')
-b.plot([0], [0], '*', color='#d62728', ms=11, label=r'$p(0)=0$ for all element values')
+b.plot([0], [0], '*', color='#d62728', ms=11, label=r'$p(0)=0$ for all positive element values')
 b.set_xlabel(r'Re $\lambda$ ($10^4\,\mathrm{s}^{-1}$)'); b.set_ylabel(r'Im $\lambda$ ($10^4\,\mathrm{s}^{-1}$)')
 b.set_xlim(-5.6, 0.6); b.set_ylim(-3.0, 3.0)
 b.set_title('(b) Zeros of the four-node DC microgrid', fontsize=9)

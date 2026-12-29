@@ -1,0 +1,4 @@
+Rosenbrock determinant: p(lambda) = (D*lambda + K + M*lambda**2)/K, of degree 2 = s_I, p(0) = 1 != 0, 1 block of size two at infinity.
+frequency ratio sqrt((m+M)/m) = sqrt(2); predicted resonance 578.4 Hz from the measured 409 Hz antiresonance; measured 583 Hz; difference 0.79 %.
+RESULT: PASS (a consistency check: the inertias were fitted to the same measurement).
+exit 0

@@ -22,3 +22,4 @@ Example C (lossless ladder, port at node 1, n - m even)
   zeros at normalized values: -1.0*I, 1.0*I
 Summary (actual degree, d*): {'A1': (2, 3), 'A2': (3, 3), 'B': (3, 3), 'C': (2, 2)}
 All worked-example checks passed.
+exit 0

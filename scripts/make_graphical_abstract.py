@@ -24,9 +24,11 @@ fig.text(0.5, 0.94, 'Port-Hamiltonian descriptor systems: how many invariant zer
          ha='center', fontsize=17, weight='bold', color='#1a3a5c')
 fig.text(0.5, 0.875, r'$\frac{d}{dt}Ex=(J-R)Qx+Bu,\quad y=B^{*}Qx,\quad \mathrm{rk}\,E\leq r$',
          ha='center', fontsize=15)
+fig.text(0.5, 0.825, r'Zero-structure results: square systems ($\ell=n$, $1\leq m<n$); controllability results: any $\ell$, $n$, $m$',
+         ha='center', fontsize=11.5, style='italic', color='0.25')
 ax1 = fig.add_axes([0.05, 0.13, 0.27, 0.62])
-ax1.plot(rs, gen, 'o-', color='#1f77b4', lw=2, ms=6, label=r'dissipative; lossless over $\mathbb{C}$')
-ax1.plot(rs, rc, 's--', color='#d62728', lw=1.8, ms=6, label=r'lossless over $\mathbb{R}$')
+ax1.plot(rs, gen, 'o-', color='#1f77b4', lw=2, ms=6, label=r'dissipative; conservative over $\mathbb{C}$')
+ax1.plot(rs, rc, 's--', color='#d62728', lw=1.8, ms=6, label=r'conservative over $\mathbb{R}$')
 ax1.annotate(r'$p\equiv0$', xy=(0, -1), xytext=(0.6, -0.9), color='#d62728')
 ax1.set_xlabel(r'rank bound $r$  ($n=8$, $m=3$)'); ax1.set_ylabel(r'generic degree $d_\star$')
 ax1.set_xticks(rs); ax1.set_ylim(-1.5, 5.8); ax1.grid(alpha=0.25)
@@ -42,15 +44,15 @@ ax2.set_xlim(-9.2, 0.6); ax2.set_ylim(-3, 3)
 ax2.set_xlabel(r'Re $\lambda$ ($10^4\,\mathrm{s}^{-1}$)'); ax2.set_ylabel(r'Im $\lambda$ ($10^4\,\mathrm{s}^{-1}$)')
 ax2.legend(fontsize=10, loc='upper left', framealpha=0.9); ax2.grid(alpha=0.25)
 ax2.set_title('DC microgrid, published element values', fontsize=12)
-msgs = [('Degree and parity', '$\\deg p\\leq\\min\\{r,\\,n-m\\}$, attained generically with\nsimple zeros; real lossless systems: parity rule'),
-        ('Index and lower bound', 'index $\\leq2$ and $\\deg p\\geq2\\,\\mathrm{rk}\\,E-n-m$\nfor every system with $p\\neq0$'),
-        ('Circuits', 'two graphs decide when the zero count\nis maximal and when $\\lambda=0$ is a zero'),
-        ('Controllability', 'thresholds do not depend on\nthe class or the field')]
-y = 0.72
+msgs = [('Degree and parity', '$\\deg p=\\min\\{r,\\,n-m\\}$ generically; simple zeros\nif $p\\neq0$; real conservative: parity rule'),
+        ('Index and lower bound', 'index $\\leq2$ and $\\deg p\\geq\\max\\{0,\\,2\\,\\mathrm{rk}\\,E-n-m\\}$\nfor every system with $p\\neq0$'),
+        ('Circuits', 'for each fixed pattern of vanishing elements,\ntwo graphs decide when the degree is\nmaximal and when $\\lambda=0$ is a zero'),
+        ('Controllability and stabilizability', 'thresholds depend on $r$, $\\ell$, $n$, $m$,\nbut not on the class or the field')]
+y = 0.735
 for head, body in msgs:
     fig.text(0.70, y, head, fontsize=12.5, weight='bold', color='#1a3a5c')
     fig.text(0.70, y - 0.045, body, fontsize=11.5, va='top')
-    y -= 0.175
+    y -= 0.165 if head != 'Circuits' else 0.205
 for ext, kw in (('pdf', {}), ('png', {'dpi': 300}), ('tif', {'dpi': 300, 'pil_kwargs': {'compression': 'tiff_lzw'}})):
     fig.savefig(os.path.join(out, 'graphical_abstract.' + ext), **kw)
 print('Graphical abstract written to', os.path.abspath(out))

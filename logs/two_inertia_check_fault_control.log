@@ -1,0 +1,2 @@
+FAIL: Rosenbrock determinant (K + d*lambda + lambda**2*m)/K differs from the expected (M*lambda**2 + D*lambda + K)/K
+exit 1

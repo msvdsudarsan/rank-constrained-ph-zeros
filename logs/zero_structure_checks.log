@@ -9,3 +9,4 @@ Part C: 600 random networks (1-4 nodes, conductances, RL/L/R branches, random no
         p(0) = 0 exactly when the graph criterion fails (224 cases with a zero at the origin);
         deg p = s_I exactly when the high-frequency criterion holds (130 cases with deg p < s_I).
 RESULT: PASS
+exit 0
