@@ -44,7 +44,7 @@ ax2.set_xlim(-9.2, 0.6); ax2.set_ylim(-3, 3)
 ax2.set_xlabel(r'Re $\lambda$ ($10^4\,\mathrm{s}^{-1}$)'); ax2.set_ylabel(r'Im $\lambda$ ($10^4\,\mathrm{s}^{-1}$)')
 ax2.legend(fontsize=10, loc='upper left', framealpha=0.9); ax2.grid(alpha=0.25)
 ax2.set_title('DC microgrid, published element values', fontsize=12)
-msgs = [('Degree and parity', '$\\deg p=\\min\\{r,\\,n-m\\}$ generically; simple zeros\nif $p\\neq0$; real conservative: parity rule'),
+msgs = [('Degree and parity', '$\\deg p=\\min\\{r,\\,n-m\\}$ and simple zeros generically\n(when $p\\neq0$); real conservative: parity rule'),
         ('Index and lower bound', 'index $\\leq2$ and $\\deg p\\geq\\max\\{0,\\,2\\,\\mathrm{rk}\\,E-n-m\\}$\nfor every system with $p\\neq0$'),
         ('Circuits', 'for each fixed pattern of vanishing elements,\ntwo graphs decide when the degree is\nmaximal and when $\\lambda=0$ is a zero'),
         ('Controllability and stabilizability', 'thresholds depend on $r$, $\\ell$, $n$, $m$,\nbut not on the class or the field')]
@@ -53,7 +53,7 @@ for head, body in msgs:
     fig.text(0.70, y, head, fontsize=12.5, weight='bold', color='#1a3a5c')
     fig.text(0.70, y - 0.045, body, fontsize=11.5, va='top')
     y -= 0.165 if head != 'Circuits' else 0.205
-for ext, kw in (('pdf', {}), ('png', {'dpi': 300}), ('tif', {'dpi': 300, 'pil_kwargs': {'compression': 'tiff_lzw'}})):
+for ext, kw in (('pdf', {}), ('png', {'dpi': 500}), ('tif', {'dpi': 500, 'pil_kwargs': {'compression': 'tiff_lzw'}})):
     fig.savefig(os.path.join(out, 'graphical_abstract.' + ext), **kw)
 print('Graphical abstract written to', os.path.abspath(out))
 print('RESULT: PASS')
