@@ -7,6 +7,10 @@ This repository holds the code and the full output for the paper
 > Dr. RVR NRI Institute of Technology (Deemed to be University); Vishnu Institute of Technology, Bhimavaram; Marri Laxman Reddy Institute of Technology and Management (Autonomous), Dundigal, Hyderabad; S R K R Engineering College, Bhimavaram; Malla Reddy Engineering College and Management Sciences (Autonomous), Kistapur, India.
 > Prepared for submission to the *Journal of the Franklin Institute*.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25801223.svg)](https://doi.org/10.5281/zenodo.25801223)
+
+Archived on Zenodo: https://doi.org/10.5281/zenodo.25801223
+
 The same content is supplied to the editor and the referees as a code archive with the Supplementary Material. The manuscript and its supplementary material are not included here; they will be linked once the paper is published. The supplementary material contains the proofs of the auxiliary lemmas, the explicit data for the controllability classification and the full list of computational checks.
 Everything below can be rerun on an ordinary computer with Python, and every verification
 script checks its own results and stops with an error if any check fails.
@@ -150,7 +154,7 @@ Please cite the paper (full reference to be added after publication):
 
 S. V. D. S. Madhyannapu, K. G. R. Deepthi, A. Rushi Kesava, A. Kiran Kumar, G. Ravi, N. Gouthami, K. Subbarao, Zeros of rank-constrained port-Hamiltonian descriptor systems:
 generic structure, two-graph tests for circuits, and controllability and stabilizability thresholds, prepared for
-submission to the Journal of the Franklin Institute, 2026.
+submission to the Journal of the Franklin Institute, 2026. Code: https://doi.org/10.5281/zenodo.25801223.
 
 ## Contact
 
